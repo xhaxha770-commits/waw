@@ -1,0 +1,198 @@
+:root {
+    --neon-gold: #ffcc00;
+    --bat-black: #121212;
+    --paper: #f4f1ea;
+    --grid-color: rgba(255, 204, 0, 0.15);
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background-color: #050505;
+    background-image: 
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 35px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+    color: var(--neon-gold);
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.15) 3px);
+    pointer-events: none;
+    z-index: 100;
+}
+
+.header-title {
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-weight: bold;
+    z-index: 10;
+}
+
+.header-nav {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 15px;
+    z-index: 10;
+}
+
+.tab {
+    padding: 12px 20px;
+    border: 1px solid var(--neon-gold);
+    background: rgba(0,0,0,0.8);
+    color: var(--neon-gold);
+    font-family: inherit;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.tab.active-tab {
+    background: var(--neon-gold);
+    color: black;
+    box-shadow: 0 0 15px var(--neon-gold);
+}
+
+.container { display: none; width: 85%; max-width: 340px; position: relative; z-index: 10; }
+.container.active { display: block; }
+
+.data-drive {
+    width: 100%;
+    height: 520px;
+    background: var(--bat-black);
+    border: 2px solid #333;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(0,0,0,1);
+    display: flex;
+    flex-direction: column;
+}
+
+.shutter-system {
+    position: relative;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.top-shutter {
+    position: absolute;
+    top: 0; width: 100%; height: 50%;
+    background: #1a1a1a;
+    border-bottom: 2px solid var(--neon-gold);
+    z-index: 5;
+    transition: transform 0.7s cubic-bezier(0.7, 0, 0.3, 1);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.bottom-shutter {
+    position: absolute;
+    bottom: 0; width: 100%; height: 50%;
+    background: #111;
+    z-index: 4;
+    border-top: 1px solid #222;
+}
+
+.payload {
+    position: absolute;
+    top: 5%; left: 5%;
+    width: 90%; height: 90%;
+    z-index: 1;
+    transition: 0.8s transform;
+    border-radius: 2px;
+    overflow-y: auto;
+}
+
+.payload img { width: 100%; display: block; }
+
+.paper-bg { background-color: var(--paper); min-height: 100%; }
+
+.letter-body {
+    padding: 30px 20px;
+    color: #1a1a1a;
+    font-family: 'Georgia', serif;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.save-footer {
+    height: 50px;
+    background: #000;
+    border-top: 1px solid #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 30;
+}
+
+.save-btn {
+    background: transparent;
+    color: var(--neon-gold);
+    border: 1px solid var(--neon-gold);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    padding: 5px 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.save-btn:active { background: var(--neon-gold); color: #000; }
+
+.scanner {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 80px; height: 80px;
+    background: rgba(255, 0, 0, 0.1);
+    border: 2px solid #ff0000;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 10px #f00; }
+    50% { transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 0 25px #f00; }
+}
+
+.open .top-shutter { transform: translateY(-105%); }
+.open .scanner { opacity: 0; pointer-events: none; }
+.open .payload { transform: scale(1.02); z-index: 20; }
+
+.bat-icon {
+    position: absolute;
+    color: var(--neon-gold);
+    opacity: 0.35;
+    z-index: 1;
+    pointer-events: none;
+    animation: fly linear infinite, flutter 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes fly {
+    from { transform: translate(0, 0); }
+    to { transform: translate(var(--x), var(--y)); }
+}
+
+@keyframes flutter {
+    from { scale: 1; }
+    to { scale: 0.85; opacity: 0.5; }
+}

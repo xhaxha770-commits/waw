@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BAT_RESTORED_v13.0</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="header-title">pick birthday envelope</div>
+    
+    <div class="header-nav">
+        <button id="btn1" class="tab active-tab" onclick="switchTab(1)">Envelope 01</button>
+        <button id="btn2" class="tab" onclick="switchTab(2)">Envelope 02</button>
+    </div>
+
+    <div id="p1" class="container active">
+        <div class="data-drive" id="d1">
+            <div class="shutter-system">
+                <div class="top-shutter">VISUAL_DATA</div>
+                <div class="scanner" onclick="access('d1')">SCAN</div>
+                <div class="bottom-shutter"></div>
+                <div class="payload" style="background: #000;">
+                    <img id="mainImage" src="18.jpg" alt="Lemar's Drawing">
+                </div>
+            </div>
+            <div class="save-footer">
+                <button class="save-btn" onclick="downloadImage()">Save Picture</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="p2" class="container">
+        <div class="data-drive" id="d2">
+            <div class="shutter-system">
+                <div class="top-shutter">ALFRED_MSG.dat</div>
+                <div class="scanner" onclick="access('d2')">SCAN</div>
+                <div class="bottom-shutter"></div>
+                <div class="payload paper-bg">
+                    <div class="letter-body">
+                        <p style="text-align: right; font-size: 14px;"><strong>DATE: 2026.02.26</strong></p>
+                        <h2 style="font-family: 'Share Tech Mono'; color: #d32f2f; margin-top: 0;">DECRYPTED MESSAGE:</h2>
+                        <p>Dear Lemar,</p>
+                        <p>I hope in your new chapter and 18th journey medyo tumino tino kana kasi adult kana HAHAHAH. besides that I wish the best for you.</p>
+                        <p>I hope you gained some friends that will help and support you in your life. At sana umunti mga problema sa buhay mo and that you'll reach your goals.</p>
+                        <p>I hope you liked the drawing I have prepared for your birthday. Kumain ka ng madami sa birthday mo para lumakas ka AHHAHA eme. I hope your wishes come true.</p>
+                        <p><strong>HAPPY BIRTHDAY ADULT BITMIN!!!</strong></p>
+                        <p>From,</p>
+                        <p style="font-size: 24px; font-family: 'Brush Script MT', cursive;">Xhani</p>
+                        <br>
+                        <p style="color: #666; font-size: 11px; border-top: 1px solid #ddd; padding-top: 10px;">
+                            End of transmission. Confidentiality protocols active.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="save-footer">
+                <span style="font-size: 10px; opacity: 0.5;">SECURE TRANSMISSION</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function downloadImage() {
+            const img = document.getElementById('mainImage');
+            const link = document.createElement('a');
+            link.href = img.src;
+            link.download = 'Lemar_Birthday_Drawing.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function access(id) {
+            const drive = document.getElementById(id);
+            if(!drive.classList.contains('open')) {
+                drive.classList.add('open');
+                confetti({
+                    particleCount: 150, 
+                    spread: 80, 
+                    origin: { y: 0.7 },
+                    colors: ['#ffcc00', '#ffffff', '#000000']
+                });
+            }
+        }
+
+        function switchTab(n) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.data-drive').forEach(d => d.classList.remove('open'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active-tab'));
+            document.getElementById('p' + n).classList.add('active');
+            document.getElementById('btn' + n).classList.add('active-tab');
+        }
+
+        function createBatSwarm() {
+            const batCount = 40; 
+            for (let i = 0; i < batCount; i++) {
+                const bat = document.createElement('div');
+                bat.className = 'bat-icon';
+                bat.innerHTML = '🦇';
+                const size = Math.random() * (28 - 14) + 14;
+                bat.style.fontSize = size + 'px';
+                bat.style.left = Math.random() * 100 + 'vw';
+                bat.style.top = Math.random() * 100 + 'vh';
+                bat.style.setProperty('--x', (Math.random() - 0.5) * 1200 + 'px');
+                bat.style.setProperty('--y', (Math.random() - 0.5) * 1200 + 'px');
+                bat.style.animationDuration = (Math.random() * 15 + 10) + 's, 0.5s';
+                document.body.appendChild(bat);
+            }
+        }
+        createBatSwarm();
+    </script>
+</body>
+</html>
